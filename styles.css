@@ -1046,6 +1046,15 @@ section:not(.hero-section) {
     transition: transform 0.5s ease;
 }
 
+.document-cover.is-landscape {
+    padding: 12px;
+}
+
+.document-cover.is-landscape img {
+    object-fit: contain;
+    object-position: center;
+}
+
 .document-card:hover .document-cover img {
     transform: scale(1.04);
 }

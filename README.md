@@ -28,12 +28,16 @@ Cada push a `main` actualiza automáticamente la web publicada.
 | `CV-Luis-Fernando-Salgado.pdf` | CV descargable |
 | `mi_foto_de_perfil.png` | Retrato (fallback del `<picture>`) |
 | `assets/perfil.webp` | Retrato optimizado que carga el navegador |
-| `assets/*.webp` | 13 piezas del portafolio + 45 páginas de revista/catálogo |
-| `portafolio_files/pdf presetaciones/` | Los 2 PDFs usados por el enlace «Abrir PDF completo» |
+| `assets/*.webp` | Piezas del portafolio + 133 páginas de revistas, catálogo y presentaciones |
+| `assets/pdfs/` | 3 presentaciones comprimidas (≈81 % menos que los originales) |
+| `portafolio_files/pdf presetaciones/` | Los 2 PDFs originales del visor anterior |
+| `REGISTRO-INGESTA.md` | Control de archivos ya incorporados desde `nuevo portafolio` |
 
 ## Notas
 
-- La vista previa de la revista y el catálogo usa imágenes WebP ligeras; los PDFs pesados **no se descargan** hasta que se hace clic en «Abrir PDF completo».
-- El catálogo se muestra de **dos páginas en dos** (tipo revista abierta) en pantallas grandes, y de una en una en móviles.
+- La vista previa de revistas, catálogo y presentaciones usa imágenes WebP ligeras; los PDFs **no se descargan** hasta que se hace clic en «Abrir PDF completo».
+- El catálogo se muestra de **dos páginas en dos** (tipo revista abierta) en pantallas grandes, y de una en una en móviles. Las presentaciones se muestran de una en una.
+- La invitación animada y el logo de Valle Repostería también están optimizados a WebP.
+- Antes de agregar más archivos desde `nuevo portafolio`, consultar `REGISTRO-INGESTA.md` para no repetir los que ya se incorporaron.
 - El formulario de contacto abre la app de correo del visitante con el mensaje prellenado e incluye un botón para copiarlo. No hay envíos simulados.
 - Dependencias externas: solo las fuentes de Google Fonts (`Outfit` y `Plus Jakarta Sans`). Los iconos son un sprite SVG local, sin CDN.

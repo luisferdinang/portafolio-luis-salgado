@@ -135,9 +135,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const lightboxCaption = document.getElementById('lightbox-caption');
     const lightboxClose = document.getElementById('lightbox-close');
     let lightboxTrigger = null;
+    let lightboxClearTimer = null;
 
     function openLightbox(imgSrc, title, trigger) {
         if (!lightboxModal || !lightboxImg || !imgSrc) return;
+        if (lightboxClearTimer) {
+            window.clearTimeout(lightboxClearTimer);
+            lightboxClearTimer = null;
+        }
         lightboxTrigger = trigger || null;
         lightboxImg.src = imgSrc;
         lightboxImg.alt = title || 'Vista previa del diseño';
@@ -163,8 +168,11 @@ document.addEventListener('DOMContentLoaded', () => {
         lightboxModal.setAttribute('aria-hidden', 'true');
         lightboxModal.inert = true;
         document.body.style.overflow = '';
-        window.setTimeout(() => {
-            if (lightboxImg) lightboxImg.src = '';
+        lightboxClearTimer = window.setTimeout(() => {
+            if (!lightboxModal.classList.contains('is-open') && lightboxImg) {
+                lightboxImg.src = '';
+            }
+            lightboxClearTimer = null;
         }, 350);
         if (lightboxTrigger && typeof lightboxTrigger.focus === 'function') {
             lightboxTrigger.focus();
@@ -217,6 +225,24 @@ document.addEventListener('DOMContentLoaded', () => {
             ratio: '952 / 1348',
             spread: true,
             pages: Array.from({ length: 35 }, (_, i) => `assets/catalogo-domus-${String(i + 1).padStart(2, '0')}.webp`)
+        },
+        'presentacion-genetica': {
+            title: 'Presentación: Genética',
+            pdf: 'assets/pdfs/presentacion-genetica.pdf',
+            ratio: '16 / 9',
+            pages: Array.from({ length: 45 }, (_, i) => `assets/presentacion-genetica-${String(i + 1).padStart(2, '0')}.webp`)
+        },
+        'estado-bolivar': {
+            title: 'Estado Bolívar',
+            pdf: 'assets/pdfs/estado-bolivar.pdf',
+            ratio: '16 / 9',
+            pages: Array.from({ length: 24 }, (_, i) => `assets/estado-bolivar-${String(i + 1).padStart(2, '0')}.webp`)
+        },
+        'peste-porcina': {
+            title: 'Peste Porcina y Diarrea Viral Bovina',
+            pdf: 'assets/pdfs/peste-porcina-y-dvb.pdf',
+            ratio: '16 / 9',
+            pages: Array.from({ length: 19 }, (_, i) => `assets/peste-porcina-${String(i + 1).padStart(2, '0')}.webp`)
         }
     };
 
