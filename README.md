@@ -8,12 +8,13 @@ Abrí `index.html` en el navegador. Todo lo que usa la página está incluido en
 
 ## Publicar en GitHub Pages
 
-1. En GitHub, entrá a **Settings → Pages**.
-2. En **Build and deployment**, elegí **GitHub Actions**.
-3. El workflow `.github/workflows/deploy.yml` publica automáticamente la rama `main`.
-4. La URL será `https://<tu-usuario>.github.io/portafolio-luis-salgado/`.
+El repositorio está configurado para publicar desde la rama `main`, raíz del proyecto.
 
-Si preferís hacerlo sin Actions: **Settings → Pages → Deploy from a branch → `main` / `/ (root)`**.
+1. En GitHub, entrá a **Settings → Pages**.
+2. Confirmá que **Build and deployment → Source** esté en **Deploy from a branch**, con **`main` / `/ (root)`**.
+3. La URL será `https://<tu-usuario>.github.io/portafolio-luis-salgado/`.
+
+Cada push a `main` actualiza automáticamente la web publicada.
 
 ## Estructura
 
