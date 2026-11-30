@@ -1,0 +1,15 @@
+# Exportaciones antiguas y archivos que NO forman parte de la web pública
+/nuevo portafolio/
+/portafolio.html
+/profile_avatar.png
+/currículum elegante ejecutivo.pdf
+
+# Dentro de portafolio_files solo se publican los 2 PDFs del visor
+/portafolio_files/*
+!/portafolio_files/pdf presetaciones/
+/portafolio_files/pdf presetaciones/*
+!/portafolio_files/pdf presetaciones/revista Epicentro .pdf
+!/portafolio_files/pdf presetaciones/catalogo domus.pdf.pdf
+
+# Temporales de trabajo
+/_
