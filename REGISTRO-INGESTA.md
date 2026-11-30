@@ -4,6 +4,10 @@ Este archivo evita agregar dos veces lo mismo. **Antes de incorporar archivos nu
 
 Carpeta vigilada: `C:\Users\luisferdinang\Desktop\luis curriculum\nuevo portafolio`
 
+## Flujo de trabajo acordado
+
+- Después de cada cambio, **probar en local y pedir confirmación antes de hacer commit o push a GitHub**. No publicar automáticamente.
+
 ## Cómo usar el registro
 
 1. Listar los archivos de `nuevo portafolio` (incluyendo subcarpetas).

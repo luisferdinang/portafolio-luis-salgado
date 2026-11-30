@@ -39,5 +39,6 @@ Cada push a `main` actualiza automáticamente la web publicada.
 - El catálogo se muestra de **dos páginas en dos** (tipo revista abierta) en pantallas grandes, y de una en una en móviles. Las presentaciones se muestran de una en una.
 - La invitación animada y el logo de Valle Repostería también están optimizados a WebP.
 - Antes de agregar más archivos desde `nuevo portafolio`, consultar `REGISTRO-INGESTA.md` para no repetir los que ya se incorporaron.
+- Flujo acordado: probar cada cambio en local y pedir confirmación antes de hacer commit/push.
 - El formulario de contacto abre la app de correo del visitante con el mensaje prellenado e incluye un botón para copiarlo. No hay envíos simulados.
 - Dependencias externas: solo las fuentes de Google Fonts (`Outfit` y `Plus Jakarta Sans`). Los iconos son un sprite SVG local, sin CDN.
