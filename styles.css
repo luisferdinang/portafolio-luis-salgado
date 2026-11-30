@@ -23,6 +23,23 @@
     --header-h: 78px;
 }
 
+html[data-theme="dark"] {
+    --paper: #141312;
+    --paper-2: #1b1a18;
+    --surface: #211f1c;
+    --ink: #f3efe7;
+    --ink-soft: #dcd5c9;
+    --muted: #b0a799;
+    --line: rgba(244, 241, 234, 0.14);
+    --line-strong: rgba(244, 241, 234, 0.3);
+    --accent: #e06d4a;
+    --accent-soft: #f0b7a4;
+    --dark: #1d1b18;
+    --dark-2: #262420;
+    --on-dark: #f3efe7;
+    color-scheme: dark;
+}
+
 /* --------------------------------------------------------------------------
    Base
    -------------------------------------------------------------------------- */
@@ -46,6 +63,7 @@ body {
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 ::selection {
@@ -270,7 +288,7 @@ section:not(.hero-section) {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 2rem;
+    gap: clamp(0.9rem, 1.8vw, 2rem);
     width: min(calc(100% - 48px), var(--container));
     min-height: var(--header-h);
     margin-inline: auto;
@@ -330,12 +348,42 @@ section:not(.hero-section) {
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    flex: none;
+}
+
+.theme-toggle-btn {
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    border-color: var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.74rem;
+    white-space: nowrap;
+}
+
+.theme-toggle-btn:hover {
+    border-color: var(--accent);
+    background: var(--paper-2);
+    color: var(--accent);
+}
+
+.theme-toggle-btn .theme-icon-sun {
+    display: none;
+}
+
+html[data-theme="dark"] .theme-toggle-btn .theme-icon-sun {
+    display: block;
+}
+
+html[data-theme="dark"] .theme-toggle-btn .theme-icon-moon {
+    display: none;
 }
 
 .nav-cv-btn {
     padding: 0.65rem 1rem;
     font-size: 0.76rem;
+    white-space: nowrap;
 }
 
 .mobile-toggle {
@@ -1026,7 +1074,7 @@ section:not(.hero-section) {
     max-width: 100%;
     max-height: calc(100vh - 150px);
     object-fit: contain;
-    background: var(--paper);
+    background: #f4f1ea;
 }
 
 .lightbox-caption {
@@ -1711,7 +1759,88 @@ a.val:hover {
 }
 
 .footer-links a:hover {
+    color: var(--on-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Ajustes específicos para modo oscuro
+   -------------------------------------------------------------------------- */
+
+html[data-theme="dark"] .navbar {
+    background: rgba(20, 19, 18, 0.88);
+}
+
+html[data-theme="dark"] .navbar.scrolled {
+    background: rgba(20, 19, 18, 0.96);
+    box-shadow: 0 10px 30px -28px rgba(0, 0, 0, 0.95);
+}
+
+html[data-theme="dark"] .hero-bg-glow {
+    background:
+        radial-gradient(circle at 78% 16%, rgba(224, 109, 74, 0.16), transparent 36%),
+        repeating-linear-gradient(90deg, transparent 0 calc(100% / 12 - 1px), rgba(244, 241, 234, 0.05) calc(100% / 12 - 1px) calc(100% / 12));
+}
+
+html[data-theme="dark"] .avatar-inner {
+    background: #282521;
+}
+
+html[data-theme="dark"] .design-image-wrapper,
+html[data-theme="dark"] .document-cover {
+    background: #2a2723;
+}
+
+html[data-theme="dark"] .design-card:hover,
+html[data-theme="dark"] .design-card:focus-within {
+    box-shadow: 0 24px 44px -30px rgba(0, 0, 0, 0.95);
+}
+
+html[data-theme="dark"] .design-card[data-kind]::before {
+    border-color: rgba(224, 109, 74, 0.45);
+    background: rgba(24, 22, 20, 0.92);
+    box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.95);
+    color: var(--accent-soft);
+}
+
+html[data-theme="dark"] .document-badge {
+    border-color: rgba(224, 109, 74, 0.4);
+    background: rgba(224, 109, 74, 0.14);
+    color: var(--accent-soft);
+}
+
+html[data-theme="dark"] .btn-view-design:hover,
+html[data-theme="dark"] .lightbox-close:hover {
+    background: var(--on-dark);
     color: var(--paper);
+}
+
+html[data-theme="dark"] .pdf-modal .lightbox-close:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+html[data-theme="dark"] .pdf-modal-body {
+    background: #141312;
+}
+
+html[data-theme="dark"] .edu-main-card,
+html[data-theme="dark"] .contact-form-card {
+    border: 1px solid var(--line);
+}
+
+html[data-theme="dark"] .btn-submit {
+    background: var(--on-dark);
+    color: var(--paper);
+}
+
+html[data-theme="dark"] .btn-submit:hover {
+    background: var(--accent);
+    color: var(--paper);
+}
+
+html[data-theme="dark"] .footer {
+    border-top: 1px solid var(--line);
+    background: #0e0d0c;
 }
 
 /* --------------------------------------------------------------------------
@@ -1892,6 +2021,11 @@ a.val:hover {
 }
 
 @media (max-width: 480px) {
+    .theme-toggle-btn {
+        padding: 0.48rem 0.72rem;
+        font-size: 0.7rem;
+    }
+
     .hero-actions .btn {
         flex: 1 1 100%;
     }

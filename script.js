@@ -4,6 +4,52 @@ document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* ==========================================================================
+       Modo claro / oscuro
+       ========================================================================== */
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeToggleText = themeToggleBtn ? themeToggleBtn.querySelector('.theme-toggle-text') : null;
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(theme, persist) {
+        const isDark = theme === 'dark';
+        if (isDark) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+
+        if (themeColorMeta) {
+            themeColorMeta.setAttribute('content', isDark ? '#141312' : '#f4f1ea');
+        }
+
+        if (themeToggleBtn) {
+            themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+            themeToggleBtn.setAttribute('aria-label', isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+        }
+        if (themeToggleText) {
+            themeToggleText.textContent = isDark ? 'Modo claro' : 'Modo oscuro';
+        }
+
+        if (persist) {
+            try {
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            } catch (err) {
+                // Ignorar si el almacenamiento está bloqueado
+            }
+        }
+    }
+
+    const initialTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    applyTheme(initialTheme, false);
+
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+            const currentIsDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            applyTheme(currentIsDark ? 'light' : 'dark', true);
+        });
+    }
+
+    /* ==========================================================================
        Menú móvil
        ========================================================================== */
     const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
