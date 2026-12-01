@@ -58,6 +58,8 @@
       "sameAs": ["https://luisferdinang.my.canva.site/portafolio"]
     }
     </script>
+    <!-- Analítica respetuosa con la privacidad (pegá tu token real de Cloudflare Web Analytics y descomentá) -->
+    <!-- <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "TU_TOKEN_AQUI"}'></script> -->
 </head>
 <body>
     <!-- Iconos SVG locales (sin dependencias externas) -->
@@ -79,6 +81,7 @@
         <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
         <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
         <symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></symbol>
+        <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.47 14.38c-.28-.14-1.66-.82-1.92-.91-.26-.1-.45-.14-.64.14-.19.28-.73.91-.9 1.1-.16.18-.33.2-.61.07-.28-.14-1.18-.43-2.24-1.38-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.5.14-.16.19-.28.28-.46.1-.19.05-.35-.02-.5-.08-.14-.64-1.55-.88-2.12-.23-.56-.47-.48-.65-.49h-.55c-.19 0-.5.07-.76.35-.26.28-1 .98-1 2.39s1.02 2.78 1.16 2.97c.14.19 2.01 3.07 4.87 4.31.68.29 1.21.47 1.63.6.69.22 1.31.19 1.8.12.55-.08 1.66-.68 1.9-1.33.23-.65.23-1.22.16-1.33-.07-.11-.26-.18-.54-.32zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.18 8.18 0 0 1-4.18-1.14l-.3-.18-2.97.78.79-2.9-.2-.31A8.2 8.2 0 1 1 12 20.2z"/></symbol>
         <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m14.14-14.14-1.41 1.41"/></symbol>
         <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
         <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
@@ -135,6 +138,11 @@
                     <div class="hero-actions">
                         <a href="#portfolio" class="btn btn-primary" id="btn-hero-work">Ver Mi Portafolio</a>
                         <a href="#contact" class="btn btn-outline" id="btn-hero-contact">Trabajemos Juntos</a>
+                    </div>
+                    <div class="hero-meta" aria-label="Especialidades y ubicación">
+                        <span>Audiovisual &amp; Fotografía</span>
+                        <span>Diseño Editorial</span>
+                        <span>Córdoba, Argentina</span>
                     </div>
                 </div>
                 <div class="hero-visual">
@@ -341,13 +349,13 @@
 
                 <!-- Category Filters for Portfolio Designs -->
                 <div class="portfolio-design-filters" id="design-category-filters">
-                    <button type="button" class="btn-design-filter active" data-filter="all" aria-pressed="true">Todos</button>
-                    <button type="button" class="btn-design-filter" data-filter="flyers" aria-pressed="false">Flyers / Publicidad</button>
-                    <button type="button" class="btn-design-filter" data-filter="infografias" aria-pressed="false">Infografías</button>
-                    <button type="button" class="btn-design-filter" data-filter="invitaciones" aria-pressed="false">Invitaciones</button>
-                    <button type="button" class="btn-design-filter" data-filter="revistas" aria-pressed="false">Revistas</button>
-                    <button type="button" class="btn-design-filter" data-filter="catalogos" aria-pressed="false">Catálogos</button>
-                    <button type="button" class="btn-design-filter" data-filter="presentaciones" aria-pressed="false">Presentaciones</button>
+                    <button type="button" class="btn-design-filter active" data-filter="all" aria-pressed="true">Todos <span class="filter-count">(20)</span></button>
+                    <button type="button" class="btn-design-filter" data-filter="flyers" aria-pressed="false">Flyers & Logos <span class="filter-count">(7)</span></button>
+                    <button type="button" class="btn-design-filter" data-filter="infografias" aria-pressed="false">Infografías <span class="filter-count">(2)</span></button>
+                    <button type="button" class="btn-design-filter" data-filter="invitaciones" aria-pressed="false">Invitaciones <span class="filter-count">(6)</span></button>
+                    <button type="button" class="btn-design-filter" data-filter="revistas" aria-pressed="false">Revistas <span class="filter-count">(1)</span></button>
+                    <button type="button" class="btn-design-filter" data-filter="catalogos" aria-pressed="false">Catálogos <span class="filter-count">(1)</span></button>
+                    <button type="button" class="btn-design-filter" data-filter="presentaciones" aria-pressed="false">Presentaciones <span class="filter-count">(3)</span></button>
                 </div>
 
                 <!-- Grid of Designs -->
@@ -824,6 +832,13 @@
 
                         <div class="contact-details">
                             <div class="contact-detail-item">
+                                <div class="icon-box whatsapp-icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"></use></svg></div>
+                                <div>
+                                    <p class="label">WhatsApp Directo</p>
+                                    <a href="https://wa.me/543518632213?text=Hola%20Luis,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="val val-whatsapp">+54 351 8632213 &rarr; Iniciar chat</a>
+                                </div>
+                            </div>
+                            <div class="contact-detail-item">
                                 <div class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg></div>
                                 <div>
                                     <p class="label">Correo Electrónico</p>
@@ -948,6 +963,12 @@
     </footer>
 
     <!-- Scripts -->
+    <!-- Botón flotante de WhatsApp -->
+    <a href="https://wa.me/543518632213?text=Hola%20Luis,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="whatsapp-float" id="whatsapp-float-btn" aria-label="Escribirme por WhatsApp" title="Conversar por WhatsApp">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"></use></svg>
+        <span class="whatsapp-float-tooltip">¿Conversamos? Escribime</span>
+    </a>
+
     <script src="script.js"></script>
 </body>
 </html>

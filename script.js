@@ -95,12 +95,17 @@ document.addEventListener('DOMContentLoaded', () => {
        Cabecera fija y enlace activo
        ========================================================================== */
     const header = document.getElementById('main-header');
+    const whatsappFloatBtn = document.getElementById('whatsapp-float-btn');
     const sections = document.querySelectorAll('section[id]');
     let ticking = false;
 
     function updateOnScroll() {
         if (header) {
             header.classList.toggle('scrolled', window.scrollY > 50);
+        }
+
+        if (whatsappFloatBtn) {
+            whatsappFloatBtn.classList.toggle('is-visible', window.scrollY > 200);
         }
 
         let currentSectionId = '';
@@ -227,7 +232,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.querySelectorAll('.btn-view-design').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openLightbox(btn.getAttribute('data-img'), btn.getAttribute('data-title'), btn);
+        });
+    });
+
+    document.querySelectorAll('.design-image-wrapper').forEach(wrapper => {
+        wrapper.addEventListener('click', () => {
+            const btn = wrapper.querySelector('.btn-view-design');
+            if (!btn) return;
             openLightbox(btn.getAttribute('data-img'), btn.getAttribute('data-title'), btn);
         });
     });
@@ -471,7 +485,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const filterValue = btn.getAttribute('data-filter');
             designCards.forEach(card => {
                 const show = filterValue === 'all' || card.getAttribute('data-category') === filterValue;
-                card.classList.toggle('design-filtered-out', !show);
+                if (show) {
+                    card.classList.remove('design-filtered-out');
+                    if (!prefersReducedMotion) {
+                        card.style.animation = 'none';
+                        void card.offsetWidth; // retrigger
+                        card.style.animation = 'cardFadeIn 0.35s ease forwards';
+                    }
+                } else {
+                    card.classList.add('design-filtered-out');
+                }
             });
         });
     });
